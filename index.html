@@ -1,94 +1,93 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>هشدار امنیتی</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Warning</title>
 <style>
-* { box-sizing: border-box; }
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  background: #050505;
-  color: #ff1616;
-  font-family: Tahoma, sans-serif;
-  text-align: center;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+ margin:0;
+ background:#020202;
+ color:red;
+ font-family:Tahoma;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:12px;
+}
+.container {
+ width:100%;
+ max-width:500px;
+ display:flex;
+ flex-direction:column;
+ gap:15px;
 }
 .box {
-  width: 100%;
-  max-width: 430px;
-  border: 2px solid red;
-  box-shadow: 0 0 25px red;
-  padding: 25px 16px;
-  animation: glow 1s infinite alternate;
+ border:2px solid red;
+ box-shadow:0 0 20px red;
+ padding:20px 12px;
+ text-align:center;
+ animation:glow 1s infinite alternate;
 }
 @keyframes glow {
-  from { box-shadow: 0 0 8px red; }
-  to { box-shadow: 0 0 30px red; }
+ from {box-shadow:0 0 5px red}
+ to {box-shadow:0 0 25px red}
 }
-.warning {
-  font-size: 65px;
-  animation: blink .7s infinite;
+h1 {text-shadow:0 0 12px red}
+.warning {font-size:55px}
+p {color:white;line-height:2}
+.number {font-size:22px;font-weight:bold}
+.timer {font-size:32px;margin:15px}
+.terminal {
+ background:#000;
+ border:1px solid #00ff55;
+ box-shadow:0 0 12px #00ff55;
+ height:180px;
+ overflow:hidden;
+ padding:10px;
+ direction:ltr;
+ text-align:left;
+ font-family:monospace;
+ color:#00ff55;
+ font-size:12px;
 }
-@keyframes blink {
-  50% { opacity: .2; }
+.terminal-title {
+ color:red;
+ border-bottom:1px solid #444;
+ padding-bottom:8px;
+ margin-bottom:8px;
 }
-h1 {
-  font-size: 27px;
-  text-shadow: 0 0 12px red;
-}
-p {
-  line-height: 2.2;
-  color: #eee;
-  font-size: 15px;
-}
-.number {
-  color: #ff3030;
-  font-size: 22px;
-  font-weight: bold;
-}
-.timer {
-  font-size: 35px;
-  margin: 20px;
-  color: red;
-}
-.fake {
-  color: #ff3333;
-  font-size: 12px;
-}
+#logs {line-height:1.8}
+.red {color:red}
 button {
-  background: red;
-  border: none;
-  color: white;
-  padding: 13px 25px;
-  font-size: 16px;
-  border-radius: 6px;
-  margin-top: 15px;
+ background:red;
+ color:white;
+ border:0;
+ padding:13px 22px;
+ font-size:16px;
+ border-radius:5px;
 }
 #joke {
-  display: none;
-  color: #00ff80;
-  font-size: 23px;
-  font-weight: bold;
-  line-height: 2;
+ display:none;
+ color:#00ff80;
+ font-size:24px;
+ line-height:2;
 }
 </style>
 </head>
 <body>
 
-<div class="box">
-  <div id="main">
-    <div class="warning">⚠️</div>
-    <h1>شما هک شدید ممدقلی!</h1>
+<div class="container">
+
+<div class="box" id="main">
+<div class="warning">⚠️</div>
+    <h1>شما هک شدیدممدقلی!</h1>
 
     <p>
       سیستم شما تحت کنترل درآمده است!<br>
-      @Mammad_Goli1393<br>
+       @Mammad_Goli1393 <br>
       اطلاعات شخصی شما در معرض خطر قرار دارد.<br>
       برای دریافت اطلاعات و مذاکره با شماره زیر تماس بگیرید:
     </p>
@@ -97,37 +96,69 @@ button {
 
     <p>در غیر این صورت اطلاعات شما منتشر خواهد شد!</p>
 
-    <div class="timer" id="timer">05:00</div>
+    <div class="timer" id="timer">50:00</div>
 
     <p class="fake">⚠️ هشدار امنیتی نمایشی ⚠️</p>
 
-    <button onclick="reveal()">مشاهده وضعیت سیستم</button>
-  </div>
-
+<div class="terminal">
+<div class="terminal-title">
+● SYSTEM TERMINAL — SIMULATION
+</div>
+<div id="logs"></div>
+</div>
 </div>
 
 <script>
+let messages = [
+"HACKED mamad_goli",
+"ACCESS DENIED",
+"SCANNING SYSTEM...",
+"mamad_goli detected",
+"SECURITY ALERT !!!",
+"SIMULATION RUNNING...",
+"0x7F3A9B2C",
+"CHECKING FILES...",
+"HACKED mamad_goli",
+"CONNECTION FAILED",
+"WARNING: SYSTEM ALERT",
+"LOADING..."
+];
+
+let logs = document.getElementById("logs");
+
+function addLog() {
+ let line = document.createElement("div");
+ line.textContent = "> " +
+ messages[Math.floor(Math.random()*messages.length)];
+ if(Math.random() > 0.5) line.className = "red";
+ logs.appendChild(line);
+
+ while(logs.children.length > 8) {
+  logs.removeChild(logs.firstChild);
+ }
+}
+
+setInterval(addLog, 450);
+
 let seconds = 3000;
 
 let countdown = setInterval(() => {
-  seconds--;
-  let m = Math.floor(seconds / 60);
-  let s = seconds % 60;
+ seconds--;
+ let m = Math.floor(seconds/60);
+ let s = seconds%60;
 
-  document.getElementById("timer").textContent =
-    String(m).padStart(2, "0") + ":" +
-    String(s).padStart(2, "0");
+ document.getElementById("timer").textContent =
+ String(m).padStart(2,"0") + ":" +
+ String(s).padStart(2,"0");
 
-  if (seconds <= 0) {
-    clearInterval(countdown);
-    reveal();
-  }
-}, 1000);
+ if(seconds <= 0) reveal();
+},1000);
 
 function reveal() {
-  clearInterval(countdown);
-  document.getElementById("main").style.display = "none";
-  document.getElementById("joke").style.display = "block";
+ clearInterval(countdown);
+ document.getElementById("main").style.display="none";
+ document.querySelector(".terminal").style.display="none";
+ document.getElementById("joke").style.display="block";
 }
 </script>
 
