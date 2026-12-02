@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هشدار امنیتی</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #050505;
+  color: #ff1616;
+  font-family: Tahoma, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.box {
+  width: 100%;
+  max-width: 430px;
+  border: 2px solid red;
+  box-shadow: 0 0 25px red;
+  padding: 25px 16px;
+  animation: glow 1s infinite alternate;
+}
+@keyframes glow {
+  from { box-shadow: 0 0 8px red; }
+  to { box-shadow: 0 0 30px red; }
+}
+.warning {
+  font-size: 65px;
+  animation: blink .7s infinite;
+}
+@keyframes blink {
+  50% { opacity: .2; }
+}
+h1 {
+  font-size: 27px;
+  text-shadow: 0 0 12px red;
+}
+p {
+  line-height: 2.2;
+  color: #eee;
+  font-size: 15px;
+}
+.number {
+  color: #ff3030;
+  font-size: 22px;
+  font-weight: bold;
+}
+.timer {
+  font-size: 35px;
+  margin: 20px;
+  color: red;
+}
+.fake {
+  color: #ff3333;
+  font-size: 12px;
+}
+button {
+  background: red;
+  border: none;
+  color: white;
+  padding: 13px 25px;
+  font-size: 16px;
+  border-radius: 6px;
+  margin-top: 15px;
+}
+#joke {
+  display: none;
+  color: #00ff80;
+  font-size: 23px;
+  font-weight: bold;
+  line-height: 2;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div id="main">
+    <div class="warning">⚠️</div>
+    <h1>شما هک شدید!</h1>
+
+    <p>
+      سیستم شما تحت کنترل درآمده است!<br>
+      اطلاعات شخصی شما در معرض خطر قرار دارد.<br>
+      برای دریافت اطلاعات و مذاکره با شماره زیر تماس بگیرید:
+    </p>
+
+    <div class="number">09142368214</div>
+
+    <p>در غیر این صورت اطلاعات شما منتشر خواهد شد!</p>
+
+    <div class="timer" id="timer">05:00</div>
+
+    <p class="fake">⚠️ هشدار امنیتی نمایشی ⚠️</p>
+
+    <button onclick="reveal()">مشاهده وضعیت سیستم</button>
+  </div>
+
+</div>
+
+<script>
+let seconds = 3000;
+
+let countdown = setInterval(() => {
+  seconds--;
+  let m = Math.floor(seconds / 60);
+  let s = seconds % 60;
+
+  document.getElementById("timer").textContent =
+    String(m).padStart(2, "0") + ":" +
+    String(s).padStart(2, "0");
+
+  if (seconds <= 0) {
+    clearInterval(countdown);
+    reveal();
+  }
+}, 1000);
+
+function reveal() {
+  clearInterval(countdown);
+  document.getElementById("main").style.display = "none";
+  document.getElementById("joke").style.display = "block";
+}
+</script>
+
+</body>
+</html>
